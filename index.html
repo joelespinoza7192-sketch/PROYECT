@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panadería Delicias: panes y masitas tradicionales de Bolivia.">
+  <title>Panadería Chefsitos | Sabor del El Alto</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" onclick="mostrarInicio();return false;">
+      <span class="brand-mark">PD</span>
+      <span><strong>Panadería Chefsitos</strong><small>Sabor del El Alto</small></span>
+    </a>
+    <nav>
+      <a href="#inicio" onclick="mostrarInicio()">Inicio</a>
+      <a href="#catalogo" onclick="mostrarCatalogo()">Catálogo</a>
+      <button class="nav-admin" onclick="abrirAccesoAdmin()">Acceso administrador</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">RECIÉN HORNEADO · HECHO CON CARIÑO</span>
+        <h1>El sabor de nuestra<br><em>tradición boliviana.</em></h1>
+        <p>Panes, masitas y delicias tradicionales para compartir todos los días.</p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" onclick="mostrarCatalogo()">Ver catálogo <span>→</span></button>
+          <button class="btn btn-outline" onclick="elegirAcceso()">Ingresar</button>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1100&q=85" alt="Pan recién horneado">
+        <div class="photo-note"><span>✦</span> Fresco todos los días</div>
+      </div>
+    </section>
+
+    <section class="access-section" id="accesos">
+      <div class="section-heading">
+        <span class="eyebrow">BIENVENIDO</span>
+        <h2>¿Cómo deseas ingresar?</h2>
+        <p>Elige una opción para continuar.</p>
+      </div>
+      <div class="access-grid">
+        <article class="access-card">
+          <div class="access-icon">⚙</div><h3>Administrador</h3>
+          <p>Gestiona productos, pedidos, ventas e ingresos de la panadería.</p>
+          <button class="btn btn-dark" onclick="abrirAccesoAdmin()">Entrar como administrador</button>
+        </article>
+        <article class="access-card">
+          <div class="access-icon">🛍</div><h3>Cliente</h3>
+          <p>Explora el catálogo, agrega productos al carrito y realiza tu pedido.</p>
+          <button class="btn btn-gold" onclick="mostrarCatalogo()">Entrar como cliente</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="catalogo" class="catalog-section">
+      <div class="section-heading">
+        <span class="eyebrow">NUESTROS PRODUCTOS</span>
+        <h2>Un antojo para cada momento</h2>
+        <p>Precios de muestra en bolivianos (Bs). El administrador puede modificarlos.</p>
+      </div>
+      <div class="catalog-tools">
+        <input id="buscar" type="search" placeholder="Buscar pan, masita..." oninput="renderCatalogo()">
+        <select id="categoria" onchange="renderCatalogo()">
+          <option value="Todos">Todas las categorías</option>
+          <option value="Panes">Panes</option>
+          <option value="Masitas">Masitas</option>
+          <option value="Salados">Salados</option>
+          <option value="Dulces">Dulces</option>
+        </select>
+      </div>
+      <div id="productos" class="product-grid"></div>
+    </section>
+
+    <section class="order-section" id="pedido">
+      <div class="section-heading">
+        <span class="eyebrow">TU COMPRA</span>
+        <h2>Tu pedido</h2>
+        <p>Revisa tus productos y completa tus datos para enviar el pedido.</p>
+      </div>
+      <div class="checkout-grid">
+        <div class="cart-panel">
+          <h3>Carrito de compras</h3>
+          <div id="carrito"></div>
+          <div class="total-line"><span>Total</span><strong id="total">Bs 0,00</strong></div>
+        </div>
+        <form class="customer-form" id="formPedido">
+          <h3>Datos del cliente</h3>
+          <label>Nombre completo<input id="nombreCliente" required placeholder="Escribe tu nombre"></label>
+          <label>Celular / WhatsApp<input id="telefonoCliente" required inputmode="tel" placeholder="Ej. 70000000"></label>
+          <label>Dirección o referencia de entrega<input id="direccionCliente" required placeholder="Zona, calle, número o punto de referencia"></label>
+          <div class="receipt-fields">
+            <h3>Referencia del comprobante</h3>
+            <label>Nombre o referencia que aparecerá en el comprobante<input id="referenciaRecibo" required placeholder="Ej. Pedido de Joel / Para entregar a..."></label>
+          </div>
+          <label>Método de pago
+            <select id="metodoPago" onchange="mostrarInfoPago()">
+              <option value="Efectivo">Efectivo</option>
+              <option value="QR">Pago por QR</option>
+              <option value="Banca móvil">Banca móvil</option>
+            </select>
+          </label>
+          <div id="infoPago" class="payment-info">Pagarás en efectivo al recibir o recoger tu pedido.</div>
+          <div class="yango-card"><div class="yango-mark">Y</div><div><strong>¿Entrega por Yango?</strong><small>Coordina el envío con el administrador. El costo se confirma por separado.</small></div></div>
+          <div id="referenciaPagoWrap" class="hidden">
+            <label>Número de referencia o código de transacción<input id="referenciaPago" placeholder="Escribe el número que aparece en tu comprobante"></label>
+            <p class="tiny">Anota la referencia de tu transferencia para que el administrador pueda verificar el pago. No ingreses contraseñas ni códigos secretos de tu banco.</p>
+          </div>
+          <label>Nota del pedido<textarea id="notaCliente" rows="2" placeholder="Ej. Entregar por la tarde (opcional)"></textarea></label>
+          <button class="btn btn-gold btn-full" type="submit">Confirmar pedido</button>
+          <p class="tiny">Esta página es una demostración: el pedido se guarda en este navegador y no se envía automáticamente a una tienda.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="about-strip">
+      <div><span class="eyebrow">PANADERÍA CHEFSITOS</span><h2>Tradición que se comparte.</h2></div>
+      <p>Preparamos productos inspirados en los sabores de Bolivia. Gracias por apoyar nuestro trabajo.</p>
+    </section>
+  </main>
+
+  <footer><strong>Panadería Delicias</strong><span>Hecho con cariño · Bolivia</span><span>© 2026</span></footer>
+
+  <div class="modal-backdrop" id="modalAdmin">
+    <div class="modal">
+      <button class="close" onclick="cerrarModal()">×</button>
+      <span class="eyebrow">ÁREA PRIVADA</span><h2>Ingreso de administrador</h2>
+      <p>Introduce la contraseña para abrir el panel de control.</p>
+      <form id="formLogin">
+        <label>Contraseña<input id="claveAdmin" type="password" placeholder="Contraseña" required></label>
+        <button class="btn btn-dark btn-full">Ingresar al panel</button>
+      </form>
+      <p class="tiny">Contraseña inicial de demostración: <b>delicias123</b>. Cámbiala en el archivo script.js antes de publicar.</p>
+      <p id="errorLogin" class="error"></p>
+    </div>
+  </div>
+
+  <section id="panelAdmin" class="admin-view hidden">
+    <div class="admin-header">
+      <div><span class="eyebrow">PANEL DE CONTROL</span><h1>Administración</h1><p>Resumen y gestión de Panadería Delicias.</p></div>
+      <button class="btn btn-outline" onclick="salirAdmin()">Cerrar sesión</button>
+    </div>
+    <div class="stats-grid">
+      <article class="stat-card"><span>Ventas registradas</span><strong id="statVentas">0</strong></article>
+      <article class="stat-card"><span>Ingresos totales</span><strong id="statIngresos">Bs 0,00</strong></article>
+      <article class="stat-card"><span>Pedidos pendientes</span><strong id="statPendientes">0</strong></article>
+      <article class="stat-card"><span>Productos en catálogo</span><strong id="statProductos">0</strong></article>
+    </div>
+    <div class="admin-tabs">
+      <button class="tab active" onclick="cambiarTab('pedidos',this)">Pedidos</button>
+      <button class="tab" onclick="cambiarTab('productosAdmin',this)">Productos</button>
+      <button class="tab" onclick="cambiarTab('resumen',this)">Resumen de ventas</button>
+    </div>
+    <div id="tab-pedidos" class="admin-panel">
+      <h2>Pedidos recibidos</h2><div id="listaPedidos"></div>
+    </div>
+    <div id="tab-productosAdmin" class="admin-panel hidden">
+      <h2>Administrar catálogo</h2>
+      <form id="formProducto" class="product-editor">
+        <input id="nuevoNombre" required placeholder="Nombre del producto">
+        <select id="nuevaCategoria"><option>Panes</option><option>Masitas</option><option>Salados</option><option>Dulces</option></select>
+        <input id="nuevoPrecio" type="number" min="0.1" step="0.1" required placeholder="Precio Bs">
+        <input id="nuevaUnidad" placeholder="Unidad (ej. unidad, bolsa)" value="unidad">
+        <button class="btn btn-gold">Agregar producto</button>
+      </form>
+      <div id="listaProductosAdmin"></div>
+    </div>
+    <div id="tab-resumen" class="admin-panel hidden">
+      <h2>Resumen de ventas</h2>
+      <div id="resumenVentas"></div>
+      <button class="btn btn-outline" onclick="exportarVentas()">Descargar reporte CSV</button>
+    </div>
+    <p class="tiny admin-warning">Importante: este panel es una versión demostrativa local. Para usarlo como negocio real se necesita servidor, base de datos, usuarios seguros y conexión con un proveedor de pagos.</p>
+  </section>
+
+  <section id="comprobanteImprimible" class="print-receipt hidden"></section>
+  <script src="script.js"></script>
+</body>
+</html>
